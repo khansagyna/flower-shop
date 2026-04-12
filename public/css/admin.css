@@ -29,7 +29,7 @@ body {
     background: rgba(255, 255, 255, 0.55);
     backdrop-filter: blur(15px);
     border-right: 1px solid rgba(199, 81, 135, 0.15);
-    padding: 18px 20px;       /* ↓ Turunin dari 30px jadi 18px */
+    padding: 18px 10px;       /* ↓ Turunin dari 30px jadi 18px */
     padding-top: 12px;        /* ↓ Tambahan biar lebih ke atas */
     display: flex;
     flex-direction: column;

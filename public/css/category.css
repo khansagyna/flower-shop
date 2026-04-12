@@ -1,0 +1,108 @@
+/* ===========================
+   CATEGORY PAGE – CLAYARA
+=========================== */
+
+/* EYEBROW */
+.category-eyebrow {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #921227;
+    margin-bottom: 6px;
+}
+
+/* TITLE */
+.category-title {
+    font-family: "Cormorant SC", serif;
+    font-size: 56px;
+    font-weight: 800;
+    color: #a12537;
+    margin-bottom: 50px;
+}
+
+/* GRID */
+.category-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 34px;
+}
+
+/* CARD */
+.product-card {
+    background: #fff;
+    border-radius: 26px;
+    padding: 20px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+    transition: .35s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 34px rgba(0,0,0,0.14);
+}
+
+/* IMAGE */
+.product-img-wrapper {
+    width: 100%;
+    height: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.06);
+}
+
+/* TEXT */
+.product-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+.product-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #921227;
+}
+
+/* EMPTY */
+.empty-text {
+    grid-column: 1 / -1;
+    font-size: 18px;
+    color: #777;
+    margin-top: 40px;
+}
+/* ===========================
+   BACKGROUND AREA
+=========================== */
+.category-bg {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(
+        180deg,
+        #f6f1ee,
+        #ecece4
+    );
+    padding: 0;
+}
+
+/* ===========================
+   CATEGORY PAGE CONTENT
+=========================== */
+.category-page {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 140px 24px 90px;
+    text-align: center;
+}

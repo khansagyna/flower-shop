@@ -145,147 +145,439 @@
     transform: translateY(-2px);
 }
 
+/* ===========================
+   ABOUT CLAYARA – COLOR TUNED
+=========================== */
+.about-section {
+    padding: 110px 0;
+    background:
+        radial-gradient(circle , #f3d9dc, transparent 45%),
+        linear-gradient(
+            180deg,
+            #f3e8e9 0%,   /* nyambung dari Hero */
+            #f3d9dc 50%,
+            #f6f1ee 100%  /* NYAMBUNG ke Category */
+        );
+}
+
+.about-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 70px;
+    align-items: center;
+}
+
+/* TEXT */
+.about-eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #921227;
+    background: rgba(146, 18, 39, 0.08);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+}
+
+.about-title {
+    font-family: "Cormorant SC", serif;
+    font-size: 56px;
+    font-weight: 800;
+    color: #921227;
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.about-desc {
+    font-size: 17px;
+    color: #5a3a3a;
+    line-height: 1.85;
+    margin-bottom: 16px;
+    max-width: 540px;
+}
+
+/* IMAGE */
+.about-image {
+    max-width: 420px;     /* BATAS LEBAR */
+    margin-left: auto;    /* dorong ke kanan */
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(146, 18, 39, 0.25);
+}
+
+.about-image img {
+    width: 100%;
+    height: 480px;        /* tinggi dikontrol */
+    object-fit: cover;
+}
 
 /* ===========================
-   CATEGORY SECTION
+   CATEGORY (REVAMP)
 =========================== */
 .category-section {
     width: 100%;
-    padding: 100px 0;
-    background: #ecece4;
-    display: flex;
-    align-items: center;
+    padding: 110px 0;
+    background: linear-gradient(180deg, #f6f1ee, #ecece4);
+    position: relative;
+}
+
+.category-subtitle {
+    display: block;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #921227;
+    margin-bottom: 10px;
+}
+
+.section-title1 {
+    font-family: "Cormorant SC", serif;
+    font-size: 62px;
+    font-weight: 800;
+    color: #a12537;
+    margin-bottom: 60px;
 }
 
 .category-container {
     max-width: 1300px;
     margin: auto;
-    text-align: center;
     padding: 0 24px;
-}
-
-.section-title1 {
-    font-family: "Cormorant SC", serif;
-    font-size: 60px;
-    font-weight: 700;
-    color: #a12537;
-    margin-bottom: 40px;
+    text-align: center;
 }
 
 .category-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-    justify-items: center;
+    gap: 40px;
 }
 
+/* CARD */
 .category-card {
-    width: 260px;
-    height: 330px;
-    background: white;
-    padding: 16px;
-    border-radius: 20px;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-    transition: 0.3s;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.category-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 22px rgba(0,0,0,0.14);
-}
-
-.category-img-wrapper {
-    width: 100%;
-    height: 74%;
+    position: relative;
+    height: 280px;
+    border-radius: 28px;
     overflow: hidden;
-    border-radius: 16px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.14);
+    transition: .45s;
 }
 
-.category-img-wrapper img {
+.category-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: .3s;
+    transition: .6s;
+}
+
+/* OVERLAY */
+.category-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.7),
+        rgba(0,0,0,.2),
+        rgba(0,0,0,0)
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 30px;
+    color: white;
+    transition: .45s;
+}
+
+.category-overlay h4 {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.category-overlay span {
+    margin-top: 8px;
+    font-size: 15px;
+    opacity: .9;
+}
+
+/* HOVER */
+.category-card:hover {
+    transform: translateY(-10px);
 }
 
 .category-card:hover img {
-    transform: scale(1.06);
+    transform: scale(1.08);
 }
 
-.category-title {
-    margin-top: 12px;
-    font-size: 20px;
-    font-weight: 600;
+.category-card:hover .category-overlay {
+    background: rgba(0,0,0,.55);
 }
 
 
 /* ===========================
-   BEST SELLER SECTION
+   BEST SELLER – CLAYARA STYLE
 =========================== */
 .best-seller-section {
     width: 100%;
-    padding: 100px 0;
-    background: #d9a5a9;
+    padding: 110px 0 120px;
+    background: linear-gradient(
+        180deg,
+        #ecece4 0%,
+        #f3d9dc 55%,
+        #f6f1ee 100%
+    );
     text-align: center;
 }
 
-.best-seller-section .section-title {
-    font-size: 55px;
-    font-weight: 800;
-    font-family: "Cormorant SC", serif;
-    color: white;
-    margin-bottom: 40px;
+/* HEADER */
+.best-header {
+    max-width: 680px;
+    margin: 0 auto 60px;
+    padding: 0 24px;
 }
 
+.best-eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #921227;
+    background: rgba(146, 18, 39, 0.08);
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+
+.best-section-title {
+    font-family: "Cormorant SC", serif;
+    font-size: 56px;
+    font-weight: 800;
+    margin-bottom: none;
+    color: #921227;
+    margin-bottom: 16px;
+}
+
+.best-desc {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #5a3a3a;
+}
+
+/* GRID */
 .best-grid {
-    max-width: 1300px;
+    max-width: 1100px;
     margin: auto;
     padding: 0 24px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
+    gap: 36px;
 }
 
+/* CARD */
+.best-card {
+    background: rgba(255,255,255,0.92);
+    border-radius: 26px;
+    padding: 10px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+    transition: .35s ease;
+}
+
+.best-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 26px 55px rgba(146,18,39,0.25);
+}
+
+/* IMAGE */
 .best-img-wrapper {
-    width: 100%;
-    height: 300px; /* ditambah biar proporsional */
-    border-radius: 18px;
+    position: relative;
+    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
-    transition: .3s;
+    margin-bottom: 16px;
 }
 
-.best-img {
+.best-img-wrapper img {
     width: 100%;
-    height: 100%;
+    height: 240px;
     object-fit: cover;
-    transition: .3s;
+    transition: .4s ease;
 }
 
-.best-img-wrapper:hover {
-    transform: translateY(-5px);
-}
-
-.best-img-wrapper:hover .best-img {
+.best-card:hover img {
     transform: scale(1.06);
 }
 
+/* BADGE */
+.best-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(255,255,255,0.85);
+    color: #921227;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+}
+
+/* TEXT */
 .best-title {
-    font-size: 22px;
-    font-weight: 700;
-    color: #fff;
-    margin-top: 14px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #921227;
+    margin-top: 10px;
 }
 
 .best-price {
-    font-size: 18px;
-    color: #f5f5f5;
-    opacity: 0.9;
-    margin-top: 4px;
+    font-size: 15px;
+    color: #5a3a3a;
+    margin-top: 6px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .best-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .best-section-title {
+        font-size: 42px;
+    }
+}
+
+
+/* ===========================
+   OCCASIONS (INLINE HOME)
+=========================== */
+.occasion-section {
+    padding: 100px 0;
+    background: #f6f1ee;
+}
+
+.occasion-container {
+    max-width: 1300px;
+    margin: auto;
+    padding: 0 24px;
+    text-align: center;
+}
+
+.occasion-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+}
+
+.occasion-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+.occasion-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.occasion-card h4 {
+    font-size: 22px;
+    margin-top: 14px;
+    color: #921227;
+}
+
+.occasion-card p {
+    font-size: 15px;
+    color: #666;
+    padding: 0 16px 20px;
+}
+
+.occasion-card:hover {
+    transform: translateY(-6px);
+}
+
+/* ===========================
+   CONTACT (INLINE HOME)
+=========================== */
+.contact-section {
+    padding: 100px 0;
+     background:
+        radial-gradient(circle , #f3d9dc, transparent 45%),
+        linear-gradient(
+            180deg,
+            #f6f1ee 0%,   /* nyambung dari Hero */
+            #f3d9dc 50%,
+            #f3d9dc 100%  /* NYAMBUNG ke Category */
+        );
+}
+
+.contact-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    padding: 0 24px;
+}
+
+.contact-info h3 {
+    font-family: "Cormorant SC", serif;
+    font-size: 48px;
+    color: #921227;
+}
+
+.contact-info p {
+    margin: 14px 0 24px;
+    color: #555;
+    font-size: 16px;
+}
+
+.contact-info span {
+    display: block;
+    margin-bottom: 10px;
+    color: #666;
+}
+
+.contact-form {
+    background: white;
+    padding: 40px;
+    border-radius: 22px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.08);
+}
+
+.contact-form h4 {
+    margin-bottom: 20px;
+    font-size: 26px;
+    color: #921227;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    margin-bottom: 14px;
+    font-size: 15px;
+}
+
+.contact-form button {
+    width: 100%;
+    padding: 14px;
+    background: #921227;
+    color: white;
+    border-radius: 14px;
+    border: none;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.contact-form button:hover {
+    background: #7c1021;
 }
 
 

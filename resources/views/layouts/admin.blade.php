@@ -8,6 +8,7 @@
     {{-- CSS Dashboard kamu --}}
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin-product.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin-orders.css') }}">
 </head>
 
 <body>

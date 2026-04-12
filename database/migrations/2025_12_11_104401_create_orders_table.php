@@ -10,13 +10,18 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id');
-            $table->decimal('total_price', 10, 2);
-            $table->enum('status', ['pending', 'paid', 'shipped', 'completed', 'cancelled'])->default('pending');
-            $table->timestamps();
 
-            // foreign key
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->string('customer_name');
+            $table->string('customer_phone')->nullable();
+            $table->decimal('total_price', 10, 2);
+
+            $table->enum('status', [
+                'pending',
+                'process',
+                'done'
+            ])->default('pending');
+
+            $table->timestamps();
         });
     }
 

@@ -9,27 +9,65 @@ class Order extends Model
 {
     use HasFactory;
 
+    /**
+     * Table name (opsional, tapi aman ditulis)
+     */
+    protected $table = 'orders';
+
+    /**
+     * Mass assignable fields
+     */
     protected $fillable = [
-        'user_id',
+        'customer_name',
+        'customer_phone',
         'total_price',
         'status',
     ];
 
-    /*
-    |--------------------------------------------------------------------------
-    | RELASI
-    |--------------------------------------------------------------------------
-    */
+    /**
+     * Casting tipe data
+     */
+    protected $casts = [
+        'total_price' => 'decimal:2',
+    ];
 
-    // Setiap order dimiliki oleh 1 user
-    public function user()
+    /**
+     * Status constants (biar rapi & konsisten)
+     */
+    public const STATUS_PENDING = 'pending';
+    public const STATUS_PROCESS = 'process';
+    public const STATUS_DONE    = 'done';
+
+    /**
+     * Ambil semua status (buat select option)
+     */
+    public static function statuses(): array
     {
-        return $this->belongsTo(User::class);
+        return [
+            self::STATUS_PENDING => 'Pending',
+            self::STATUS_PROCESS => 'Diproses',
+            self::STATUS_DONE    => 'Selesai',
+        ];
     }
 
-    // 1 order punya banyak detail pesanan
-    public function details()
+    /**
+     * Format harga rupiah
+     */
+    public function getFormattedPriceAttribute(): string
     {
-        return $this->hasMany(OrderDetail::class);
+        return 'Rp ' . number_format($this->total_price, 0, ',', '.');
+    }
+
+    /**
+     * Badge class status (buat CSS)
+     */
+    public function getStatusClassAttribute(): string
+    {
+        return match ($this->status) {
+            self::STATUS_PENDING => 'pending',
+            self::STATUS_PROCESS => 'process',
+            self::STATUS_DONE    => 'done',
+            default => 'pending',
+        };
     }
 }

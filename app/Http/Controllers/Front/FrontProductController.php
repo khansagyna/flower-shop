@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
 
-class HomeController extends Controller
+class FrontProductController extends Controller
 {
     public function index()
     {

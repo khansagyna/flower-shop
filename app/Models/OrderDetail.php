@@ -12,17 +12,17 @@ class OrderDetail extends Model
     protected $fillable = [
         'order_id',
         'product_id',
-        'qty',
-        'price',
+        'quantity',
+        'price'
     ];
 
-    // Relasi ke Order
+    // RELASI: detail milik order
     public function order()
     {
         return $this->belongsTo(Order::class);
     }
 
-    // Relasi ke Product
+    // RELASI: detail milik produk
     public function product()
     {
         return $this->belongsTo(Product::class);
